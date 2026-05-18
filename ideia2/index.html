@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galera Tech - Dark Mode</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --azul: #009bd6;
+            --azul-escuro: #006f9f;
+            --azul-claro: #e9f8ff;
+            --amarelo: #f8b000;
+            --cinza: #4a4a4a;
+            --cinza-escuro: #303030;
+            --cinza-claro: #f5f7fa;
+            --branco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--cinza-claro);
+            color: var(--cinza);
+            transition: 0.3s;
+        }
+
+        /* ======================================
+           NAVBAR
+        ====================================== */
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            padding: 15px 0;
+        }
+
+        .navbar-brand img {
+            height: 58px;
+        }
+
+        .nav-link {
+            color: var(--cinza);
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: var(--azul);
+        }
+
+        /* ======================================
+           BOTÕES
+        ====================================== */
+
+        .btn-gt {
+            background-color: var(--azul);
+            color: #fff;
+            border-radius: 40px;
+            padding: 12px 24px;
+            font-weight: bold;
+            border: none;
+        }
+
+        .btn-gt:hover {
+            background-color: var(--azul-escuro);
+            color: #fff;
+        }
+
+        .btn-outline-gt {
+            border: 2px solid var(--azul);
+            color: var(--azul);
+            border-radius: 40px;
+            padding: 10px 18px;
+            background: transparent;
+        }
+
+        .btn-outline-gt:hover {
+            background-color: var(--azul);
+            color: #fff;
+        }
+
+        /* ======================================
+           HERO
+        ====================================== */
+
+        .hero {
+            min-height: 90vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.65)),
+                url('img/hero-galera-tech-1.jpg');
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+        }
+
+        .hero span {
+            color: var(--amarelo);
+        }
+
+        /* ======================================
+           SEÇÕES
+        ====================================== */
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--cinza-escuro);
+        }
+
+        .section-text {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* ======================================
+           CARDS
+        ====================================== */
+
+        .card-gt {
+            background-color: #fff;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .card-gt:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-gt i {
+            font-size: 40px;
+            color: var(--azul);
+        }
+
+        /* ======================================
+           FOOTER
+        ====================================== */
+
+        .footer-gt {
+            background-color: #fff;
+            padding: 60px 0 20px;
+        }
+
+        .footer-logo {
+            max-height: 70px;
+        }
+
+        .footer-title {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .footer-list,
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-list li,
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #555;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--azul);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background-color: rgba(0, 0, 0, 0.08);
+            margin: 40px 0 20px;
+        }
+
+        /* ======================================
+           DARK MODE
+        ====================================== */
+
+        body.dark-mode {
+            background-color: #0f1115;
+            color: #d6d6d6;
+        }
+
+        body.dark-mode .navbar {
+            background-color: rgba(15, 17, 21, 0.95);
+        }
+
+        body.dark-mode .nav-link {
+            color: #d8d8d8;
+        }
+
+        body.dark-mode .section-title,
+        body.dark-mode .footer-title {
+            color: #fff;
+        }
+
+        body.dark-mode .section-text,
+        body.dark-mode p,
+        body.dark-mode li,
+        body.dark-mode small {
+            color: #c2c2c2;
+        }
+
+        body.dark-mode .card-gt,
+        body.dark-mode .footer-gt {
+            background-color: #1c2128;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        body.dark-mode .footer-links a {
+            color: #ddd;
+        }
+
+        body.dark-mode .footer-links a:hover {
+            color: #4fc3f7;
+        }
+
+        body.dark-mode .footer-divider {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body.dark-mode .btn-outline-gt {
+            border-color: #4fc3f7;
+            color: #4fc3f7;
+        }
+
+        body.dark-mode .btn-outline-gt:hover {
+            background-color: #4fc3f7;
+            color: #111;
+        }
+
+        /* ======================================
+           RESPONSIVO
+        ====================================== */
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                <img src="img/logo-galera-tech.png" alt="Galera Tech">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Sobre</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Jornada</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Experiências</a>
+                    </li>
+
+                    <!-- BOTÃO DARK MODE -->
+                    <li class="nav-item">
+                        <button id="toggleDark" class="btn btn-outline-gt">
+                            <i class="bi bi-moon-stars"></i>
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="btn btn-gt">
+                            Participar
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="container">
+
+            <h1>
+                Jovens preparados para o
+                <span>futuro da tecnologia</span>
+            </h1>
+
+            <p class="mt-4">
+                Formação gratuita em tecnologia conectando educação,
+                empresas e oportunidades.
+            </p>
+
+            <div class="mt-4">
+                <a href="#" class="btn btn-gt">
+                    Quero participar
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section-padding">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-title">
+                    Sobre o projeto
+                </h2>
+
+                <p class="section-text">
+                    O Galera Tech aproxima jovens do mercado de tecnologia.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="card-gt">
+
+                        <i class="bi bi-code-slash"></i>
+
+                        <h4 class="mt-3">
+                            Programação
+                        </h4>
+
+                        <p>
+                            Aprendizado prático e desenvolvimento de projetos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card-gt">
+
+                        <i class="bi bi-people"></i>
+
+                        <h4 class="mt-3">
+                            Networking
+                        </h4>
+
+                        <p>
+                            Conexão com empresas e profissionais da área.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card-gt">
+
+                        <i class="bi bi-lightbulb"></i>
+
+                        <h4 class="mt-3">
+                            Inovação
+                        </h4>
+
+                        <p>
+                            Experiências criativas e visão de futuro.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-gt">
+
+        <div class="container">
+
+            <div class="row g-5">
+
+                <!-- LOGO -->
+                <div class="col-lg-4">
+
+                    <img src="img/logo-galera-tech.png"
+                        class="footer-logo mb-4"
+                        alt="Galera Tech">
+
+                    <p>
+                        Formação gratuita em tecnologia para jovens,
+                        conectando educação, empresas e oportunidades.
+                    </p>
+
+                </div>
+
+                <!-- CONTATO -->
+                <div class="col-lg-4">
+
+                    <h5 class="footer-title">
+                        Contato
+                    </h5>
+
+                    <ul class="footer-list">
+
+                        <li>
+                            <i class="bi bi-instagram"></i>
+                            @galeratech
+                        </li>
+
+                        <li>
+                            <i class="bi bi-whatsapp"></i>
+                            (17) 99999-9999
+                        </li>
+
+                        <li>
+                            <i class="bi bi-geo-alt"></i>
+                            São José do Rio Preto - SP
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- LINKS -->
+                <div class="col-lg-4">
+
+                    <h5 class="footer-title">
+                        Links úteis
+                    </h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#">Apeti</a>
+                        </li>
+
+                        <li>
+                            <a href="#">Inscrições</a>
+                        </li>
+
+                        <li>
+                            <a href="#">Seja padrinho</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="text-center">
+
+                <small>
+                    © 2026 Galera Tech | Powered by Apeti.
+                    Todos os direitos reservados.
+                </small>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- DARK MODE SCRIPT -->
+    <script>
+
+        const darkButton = document.getElementById('toggleDark');
+
+        darkButton.addEventListener('click', () => {
+
+            document.body.classList.toggle('dark-mode');
+
+            if (document.body.classList.contains('dark-mode')) {
+
+                localStorage.setItem('theme', 'dark');
+
+                darkButton.innerHTML =
+                    '<i class="bi bi-sun-fill"></i>';
+
+            } else {
+
+                localStorage.setItem('theme', 'light');
+
+                darkButton.innerHTML =
+                    '<i class="bi bi-moon-stars"></i>';
+
+            }
+
+        });
+
+        // CARREGA TEMA SALVO
+
+        if (localStorage.getItem('theme') === 'dark') {
+
+            document.body.classList.add('dark-mode');
+
+            darkButton.innerHTML =
+                '<i class="bi bi-sun-fill"></i>';
+
+        }
+
+    </script>
+
+</body>
+
+</html>
